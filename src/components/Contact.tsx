@@ -26,8 +26,7 @@ const Contact = () => {
             <div className="w-full md:w-1/2 h-[140px] rounded-3xl border border-[#A3A3A3] flex flex-col justify-center gap-5 px-5">
               <h1 className="font-semibold text-base md:text-xl">Наш офис</h1>
               <p className="font-semibold text-sm">
-                г. Ташкент, ул. Амира Темура, 108, бизнес-центр "Inconel", офис
-                412
+                ул. Эльбека, 24, Яшнабадский район, город Ташкент, Узбекистан
               </p>
             </div>
             {/* 🚩 */}
@@ -35,7 +34,7 @@ const Contact = () => {
               <h1 className="font-semibold text-base md:text-xl">Контакты</h1>
               <div className="space-y-2">
                 <p className="font-semibold text-sm">
-                  Телефон: +998 99 814 07 06
+                  Телефон: +998 99 832 52 56
                 </p>
                 <p className="font-semibold text-sm">
                   Email: info@comforten.uz
