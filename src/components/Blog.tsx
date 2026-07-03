@@ -12,8 +12,9 @@ import image4 from "../../public/assets/blog-image4.svg";
 import Image from "next/image";
 import { GoArrowLeft, GoArrowRight } from "react-icons/go";
 import { useRouter } from "next/navigation";
+import { Lang } from "@/lib/i18n";
 
-const blogs = [
+const blogsRu = [
   {
     id: 1,
     title: "Получили проект на сумму 50 млрд сум",
@@ -44,10 +45,79 @@ const blogs = [
   },
 ];
 
-const Blog = () => {
+const blogsUz = [
+  {
+    id: 1,
+    title: "50 mlrd so‘mlik loyiha qo‘lga kiritildi",
+    text: "Keng ko‘lamli muhandislik loyihasi bo‘yicha kelishuv imzolandi.",
+    date: "15-iyun, 2025",
+    image: image1,
+  },
+  {
+    id: 2,
+    title: "EM-Kompleks 1 mln kv.m hududda qo‘llandi",
+    text: "Texnologiya yirik maydonlarda samaradorligini isbotladi.",
+    date: "10-iyun, 2025",
+    image: image2,
+  },
+  {
+    id: 3,
+    title: "Farg‘onada yangi zavod ochilishi bo‘lib o‘tdi",
+    text: "6-iyun kuni yangi ishlab chiqarish obyektining ochilish marosimi o‘tkazildi.",
+    date: "5-iyun, 2025",
+    image: image3,
+  },
+  {
+    id: 4,
+    title: "50 mlrd so‘mlik loyiha qo‘lga kiritildi",
+    text: "Keng ko‘lamli muhandislik loyihasi bo‘yicha kelishuv imzolandi.",
+    date: "15-iyun, 2025",
+    image: image4,
+  },
+];
+
+const blogsEn = [
+  {
+    id: 1,
+    title: "We secured a project worth 50 billion UZS",
+    text: "A major engineering contract was signed for a strategic project.",
+    date: "Jun 15, 2025",
+    image: image1,
+  },
+  {
+    id: 2,
+    title: "EM-Complex was applied on 1 million sq.m",
+    text: "The technology proved its effectiveness across large-scale areas.",
+    date: "Jun 10, 2025",
+    image: image2,
+  },
+  {
+    id: 3,
+    title: "Opening day of a new plant in Fergana",
+    text: "A new production facility was launched on June 6.",
+    date: "Jun 5, 2025",
+    image: image3,
+  },
+  {
+    id: 4,
+    title: "We secured a project worth 50 billion UZS",
+    text: "A major engineering contract was signed for a strategic project.",
+    date: "Jun 15, 2025",
+    image: image4,
+  },
+];
+
+const blogTitle: Record<Lang, string> = {
+  ru: "Блог & Новости",
+  uz: "Blog & Yangiliklar",
+  en: "Blog & News",
+};
+
+const Blog = ({ lang = "ru" }: { lang?: Lang }) => {
   const swiperRef = useRef<any>(null);
   const router = useRouter();
   const [isMobile, setIsMobile] = useState(true);
+  const blogs = lang === "uz" ? blogsUz : lang === "en" ? blogsEn : blogsRu;
 
   useEffect(() => {
     const handleResize = () => {
@@ -77,7 +147,7 @@ const Blog = () => {
     >
       <div className="flex items-center justify-between">
         <h1 className="font-semibold text-xl md:text-[36px] text-[#676767]">
-          Блог & Новости
+          {blogTitle[lang]}
         </h1>
         <div className="hidden md:flex gap-4">
           <button

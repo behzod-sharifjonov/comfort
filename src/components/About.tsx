@@ -22,8 +22,9 @@ import icon9 from "../../public/assets/icon9.svg";
 import icon10 from "../../public/assets/icon10.svg";
 import icon11 from "../../public/assets/icon11.svg";
 import icon12 from "../../public/assets/icon12.svg";
+import { Lang } from "@/lib/i18n";
 
-const aboutItems = [
+const aboutItemsRu = [
   {
     id: 1,
     title: "Строительство",
@@ -92,13 +93,196 @@ const aboutItems = [
   },
 ];
 
+const aboutItemsUz = [
+  {
+    id: 1,
+    title: "Qurilish",
+    image: aboutImage,
+    column1_title: "Kompleks yondashuv",
+    column2_title: "Muhandislik aniqligi",
+    column1_desc:
+      "Biz qurilish ishlarining to‘liq siklini bajarimiz: muhandislik izlanishlari va loyihalashdan tortib, obyektni qurish va foydalanishga topshirishgacha.",
+    column2_desc:
+      "Hisob-kitobda aniqlik, ijroda tartib. Zamonaviy texnologiyalar orqali ishonchlilik, xavfsizlik va uzoq muddatli natijani ta'minlaymiz.",
+    icon1: icon1,
+    icon2: icon2,
+  },
+  {
+    id: 2,
+    title: "Geologiya va izlanishlar",
+    image: aboutImage2,
+    column1_title: "Chuqur ekspertiza",
+    column2_title: "To‘liq izlanish sikli",
+    column1_desc:
+      "Muhandislik-geologik, gidrogeologik va geofizik tadqiqotlarni zamonaviy uslublar asosida olib boramiz.",
+    column2_desc:
+      "Burg‘ulashdan laboratoriya tahliligacha va texnik hujjatlargacha bo‘lgan barcha bosqichlarni bitta nazorat ostida bajaramiz.",
+    icon1: icon3,
+    icon2: icon4,
+  },
+  {
+    id: 3,
+    title: "O‘g‘it ishlab chiqarish",
+    image: aboutImage3,
+    column1_title: "Zamonaviy texnologiyalar",
+    column2_title: "O‘z ishlab chiqarishimiz",
+    column1_desc:
+      "Tuproq turi, iqlim va ekin ehtiyojini hisobga olgan holda agronomik tadqiqotlarga tayangan tarkiblarni ishlab chiqamiz.",
+    column2_desc:
+      "Mineral va organik-mineral o‘g‘itlarni sinovdan o‘tgan formulalar asosida ishlab chiqaramiz.",
+    icon1: icon5,
+    icon2: icon6,
+  },
+  {
+    id: 4,
+    title: "Agroinjiniring",
+    image: aboutImage4,
+    column1_title: "Agrosektor uchun yechimlar",
+    column2_title: "Hosildorlik o‘sishi",
+    column1_desc:
+      "Sug‘orish tizimlaridan texnika va jarayonlarni modernizatsiyagacha samarali dehqonchilik yechimlarini joriy qilamiz.",
+    column2_desc:
+      "Yechimlarimiz unumdorlikni oshiradi, tuproq sifatini saqlaydi va iqlim sharoitlariga moslashishga yordam beradi.",
+    icon1: icon7,
+    icon2: icon8,
+  },
+  {
+    id: 5,
+    title: "Loyihalash",
+    image: aboutImage5,
+    column1_title: "Muhandislik aniqligi",
+    column2_title: "Turli sohalarda tajriba",
+    column1_desc:
+      "BIM-modellashtirish, aniq hisob-kitoblar va zamonaviy standartlar asosida loyihalar yaratamiz.",
+    column2_desc:
+      "Qurilish, sanoat, agrosektor va infratuzilma obyektlarini loyihalab, har bir yo‘nalish xususiyatini inobatga olamiz.",
+    icon1: icon9,
+    icon2: icon10,
+  },
+  {
+    id: 6,
+    title: "Logistika va ta'minot",
+    image: aboutImage6,
+    column1_title: "Ishonchli yetkazib berish",
+    column2_title: "Muddat va xarajatni optimallashtirish",
+    column1_desc:
+      "Qurilish, ishlab chiqarish va agrosektor uchun texnika, material hamda uskunalarni uzluksiz ta'minlaymiz.",
+    column2_desc:
+      "Loyiha geografiyasi va muddatlariga mos logistika tizimi qurib, sifatni saqlagan holda xarajatni kamaytiramiz.",
+    icon1: icon11,
+    icon2: icon12,
+  },
+];
+
+const aboutItemsEn = [
+  {
+    id: 1,
+    title: "Construction",
+    image: aboutImage,
+    column1_title: "Integrated approach",
+    column2_title: "Engineering precision",
+    column1_desc:
+      "We deliver the full construction cycle, from engineering surveys and design to building and commissioning.",
+    column2_desc:
+      "Precise calculations and disciplined execution with modern technologies for safety, reliability, and durability.",
+    icon1: icon1,
+    icon2: icon2,
+  },
+  {
+    id: 2,
+    title: "Geology and surveys",
+    image: aboutImage2,
+    column1_title: "Deep expertise",
+    column2_title: "End-to-end surveys",
+    column1_desc:
+      "We perform engineering-geological, hydrogeological, and geophysical studies using modern methods.",
+    column2_desc:
+      "From drilling and sampling to lab analysis and technical documentation, all in one controlled workflow.",
+    icon1: icon3,
+    icon2: icon4,
+  },
+  {
+    id: 3,
+    title: "Fertilizer production",
+    image: aboutImage3,
+    column1_title: "Modern technologies",
+    column2_title: "In-house production",
+    column1_desc:
+      "We develop compositions based on agronomic research, considering soil type, climate, and crop needs.",
+    column2_desc:
+      "We produce mineral and organo-mineral fertilizers using proven formulas and quality checks.",
+    icon1: icon5,
+    icon2: icon6,
+  },
+  {
+    id: 4,
+    title: "Agroengineering",
+    image: aboutImage4,
+    column1_title: "Solutions for agribusiness",
+    column2_title: "Yield growth",
+    column1_desc:
+      "We design and implement technologies for efficient farming, from irrigation systems to process upgrades.",
+    column2_desc:
+      "Our solutions increase productivity, protect soil structure, and support adaptation to climate conditions.",
+    icon1: icon7,
+    icon2: icon8,
+  },
+  {
+    id: 5,
+    title: "Design",
+    image: aboutImage5,
+    column1_title: "Engineering precision",
+    column2_title: "Cross-industry experience",
+    column1_desc:
+      "We create projects with BIM modeling, accurate calculations, and modern standards from concept to delivery.",
+    column2_desc:
+      "We design facilities in construction, industry, agribusiness, and infrastructure with domain-specific expertise.",
+    icon1: icon9,
+    icon2: icon10,
+  },
+  {
+    id: 6,
+    title: "Logistics and supply",
+    image: aboutImage6,
+    column1_title: "Reliable supply",
+    column2_title: "Time and cost optimization",
+    column1_desc:
+      "We organize supplies for construction, production, and agribusiness, from machinery and materials to components.",
+    column2_desc:
+      "We build logistics based on geography, deadlines, and project specifics to reduce costs without losing quality.",
+    icon1: icon11,
+    icon2: icon12,
+  },
+];
+
+const aboutHeadings: Record<Lang, { section: string; title: string; accent: string }> = {
+  ru: {
+    section: "О нас",
+    title: "Мы создаём инженерные решения для строительства, геологии и",
+    accent: "производства — точно, системно, с устойчивым результатом.",
+  },
+  uz: {
+    section: "Biz haqimizda",
+    title: "Biz qurilish, geologiya va ishlab chiqarish uchun muhandislik yechimlarini yaratamiz,",
+    accent: "aniq, tizimli va barqaror natija bilan.",
+  },
+  en: {
+    section: "About",
+    title: "We create engineering solutions for construction, geology, and manufacturing",
+    accent: "with precision, systems thinking, and sustainable outcomes.",
+  },
+};
+
 const slideInVariants = {
   hidden: { opacity: 0, x: 50 },
   visible: { opacity: 1, x: 0 },
 };
 
-const About = () => {
+const About = ({ lang }: { lang: Lang }) => {
   const [index, setIndex] = useState(0);
+  const aboutItems =
+    lang === "uz" ? aboutItemsUz : lang === "en" ? aboutItemsEn : aboutItemsRu;
+  const heading = aboutHeadings[lang];
 
   const handleNext = () => {
     setIndex((prevIndex) => (prevIndex + 1) % aboutItems.length);
@@ -111,12 +295,12 @@ const About = () => {
     >
       <div className="w-full flex flex-col gap-4 md:gap-0 md:flex-row items-start justify-between">
         <h1 className="font-semibold text-xl md:text-[35px] text-[#676767]">
-          О нас
+          {heading.section}
         </h1>
         <h2 className="font-semibold text-black text-2xl md:text-[40px] w-full md:w-[865px]">
-          Мы создаём инженерные решения для строительства, геологии и <br />
+          {heading.title} <br />
           <span className="text-[#8D8D8D]">
-            производства — точно, системно, с устойчивым результатом.
+            {heading.accent}
           </span>
         </h2>
       </div>

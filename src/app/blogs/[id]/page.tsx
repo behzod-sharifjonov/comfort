@@ -1,39 +1,78 @@
+"use client";
+
 import Header from "@/components/Header";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import logo from "../../../../public/assets/footer-logo.svg";
 import image1 from "../../../../public/assets/blog-image1.svg";
 import Image from "next/image";
 import Blog from "@/components/Blog";
 import Footer from "@/components/Footer";
+import { Lang } from "@/lib/i18n";
 
-const blog = {
-  id: 1,
-  title: "Получили проект на сумму 50 млрд сум",
-  text: `
-  Comfort Engineering Group получила мегапроект на 50 миллиардов сумов: Новый горизонт для инженерных решений в Узбекистане
-Ташкент, [Дата публикации] – Компания Comfort Engineering Group, один из лидеров рынка инженерных решений и строительства в Узбекистане, с гордостью объявляет о заключении контракта на реализацию стратегического проекта общей стоимостью 50 миллиардов сумов. Это знаковое событие знаменует собой новый этап в развитии компании и подчеркивает ее возрастающую роль в создании современной инфраструктуры страны.
-Получение контракта на такую внушительную сумму является не только свидетельством высокого доверия со стороны заказчика, но и признанием исключительной экспертизы Comfort Engineering Group в области [здесь можно кратко указать специфику: например, "проектирования сложных инженерных систем", "строительства крупных объектов", "внедрения инновационных решений в сфере энергетики" и т.д.]. Многолетний опыт, передовые технологии и команда высококвалифицированных специалистов позволили компании успешно пройти все этапы отбора и доказать свою способность к реализации проектов национального масштаба.
-«Мы невероятно гордимся этим достижением. Проект стоимостью 50 миллиардов сумов — это не просто новый контракт, это возможность внести существенный вклад в будущее нашего региона, применяя самые современные инженерные подходы и технологии. Это общая победа всей нашей команды, которая каждый день демонстрирует высокий профессионализм и стремление к совершенству», — прокомментировал [Имя и Должность Руководителя, например, Генеральный директор Comfort Engineering Group].
-Предстоящий проект обещает стать одним из самых амбициозных в портфолио Comfort Engineering Group. [Здесь можно добавить одно-два предложения о том, что это за проект, если это не секрет. Например, "Он предусматривает строительство/модернизацию [тип объекта] с применением энергоэффективных технологий и интеллектуальных систем управления." или "В рамках проекта будут реализованы комплексные инженерные решения для [сфера применения], что значительно повысит их функциональность и устойчивость."]
-В Comfort Engineering Group уверены, что успешная реализация этого проекта не только укрепит ее позиции на рынке, но и послужит мощным стимулом для дальнейших инноваций и расширения деятельности. Компания продолжает подтверждать свою приверженность качеству, надежности и созданию комфортного будущего.
-  `,
-  date: "15 июн, 2025 г",
-  image: image1,
+const blogContent: Record<
+  Lang,
+  {
+    title: string;
+    text: string;
+    date: string;
+    breadcrumbs: string;
+  }
+> = {
+  ru: {
+    title: "Получили проект на сумму 50 млрд сум",
+    text: "Comfort Engineering Group получила мегапроект стоимостью 50 миллиардов сумов. Новый этап развития компании усиливает ее роль в создании современной инфраструктуры Узбекистана. Высокое доверие заказчика подтверждает экспертизу команды, технологический уровень и способность реализовывать масштабные инженерные задачи.",
+    date: "15 июн, 2025 г",
+    breadcrumbs: "Главная / Блог & Новости",
+  },
+  uz: {
+    title: "50 mlrd so‘mlik loyiha qo‘lga kiritildi",
+    text: "Comfort Engineering Group 50 milliard so‘mlik yirik loyihani qo‘lga kiritdi. Bu kompaniya rivojida yangi bosqich bo‘lib, O‘zbekiston infratuzilmasini modernizatsiya qilishdagi o‘rnini yanada mustahkamlaydi. Buyurtmachi ishonchi jamoaning tajribasi, texnologik salohiyati va yirik loyihalarni muvaffaqiyatli boshqarish qobiliyatini tasdiqlaydi.",
+    date: "15-iyun, 2025",
+    breadcrumbs: "Bosh sahifa / Blog & Yangiliklar",
+  },
+  en: {
+    title: "We secured a project worth 50 billion UZS",
+    text: "Comfort Engineering Group has secured a mega project valued at 50 billion UZS. This milestone marks a new stage of growth and strengthens the companys role in building modern infrastructure in Uzbekistan. The contract reflects the clients trust in our expertise, technology, and ability to deliver large-scale engineering projects.",
+    date: "Jun 15, 2025",
+    breadcrumbs: "Home / Blog & News",
+  },
 };
 
-const page = () => {
+const Page = () => {
+  const [lang, setLang] = useState<Lang>("ru");
+
+  useEffect(() => {
+    const storedLang = localStorage.getItem("site_lang") as Lang | null;
+    if (storedLang === "ru" || storedLang === "uz" || storedLang === "en") {
+      setLang(storedLang);
+    }
+  }, []);
+
+  const handleLangChange = (nextLang: Lang) => {
+    setLang(nextLang);
+    localStorage.setItem("site_lang", nextLang);
+  };
+
+  const blog = blogContent[lang];
+
   return (
     <>
-      <Header background="white" logoImage={logo} color="black" />
+      <Header
+        background="white"
+        logoImage={logo}
+        color="black"
+        lang={lang}
+        onLangChange={handleLangChange}
+      />
       <div className="w-full flex flex-col gap-10 pt-5 md:pt-10 pb-5 px-4 md:px-14 text-black">
         {/* BreadCrumbs 🚩 */}
         <h1 className="font-semibold text-xs md:text-xl">
-          Главная / Блог & Новости
+          {blog.breadcrumbs}
         </h1>
         <div className="w-full h-auto flex flex-col gap-5">
           <Image
             className="!w-full object-cover !h-[218px] md:!h-[520px] rounded-3xl"
-            src={blog.image}
+            src={image1}
             alt="image"
           />
           <div className="w-full flex flex-col items-start gap-3 pt-2 px-0 md:px-20">
@@ -49,11 +88,11 @@ const page = () => {
           </div>
         </div>
       </div>
-      <Blog />
+      <Blog lang={lang} />
       <div className="line mb-5"></div>
-      <Footer />
+      <Footer lang={lang} />
     </>
   );
 };
 
-export default page;
+export default Page;
