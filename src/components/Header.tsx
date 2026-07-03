@@ -97,12 +97,28 @@ const Header = ({
           </a>
         </div>
 
-        <HiOutlineMenuAlt4
-          size={30}
-          color={isLightHeader ? "#111111" : "#787878"}
-          className="flex md:hidden"
-          onClick={() => setOpen(true)}
-        />
+        <div className="flex md:hidden items-center gap-2">
+          <select
+            value={lang}
+            onChange={(e) => onLangChange?.(e.target.value as Lang)}
+            className={`h-8 rounded-lg px-2 text-xs font-semibold uppercase border outline-none cursor-pointer ${
+              isLightHeader
+                ? "bg-white text-black border-black/20"
+                : "bg-black text-white border-white/20"
+            }`}
+            aria-label="Select language"
+          >
+            <option value="ru">RU</option>
+            <option value="uz">UZ</option>
+            <option value="en">EN</option>
+          </select>
+          <HiOutlineMenuAlt4
+            size={30}
+            color={isLightHeader ? "#111111" : "#787878"}
+            className="flex md:hidden"
+            onClick={() => setOpen(true)}
+          />
+        </div>
       </nav>
       {open && (
         <motion.div
@@ -131,16 +147,6 @@ const Header = ({
                 </li>
               ))}
             </ul>
-            <select
-              value={lang}
-              onChange={(e) => onLangChange?.(e.target.value as Lang)}
-              className="h-8 rounded-lg px-2 text-xs font-semibold uppercase border border-white/20 bg-black text-white outline-none cursor-pointer w-fit"
-              aria-label="Select language"
-            >
-              <option value="ru">RU</option>
-              <option value="uz">UZ</option>
-              <option value="en">EN</option>
-            </select>
             <a href="#contact" onClick={() => setOpen(false)}>
               <button className="font-medium text-sm text-white bg-[#083CBC] hover:bg-[#083CBC]/90 rounded-xl py-2 px-6 cursor-pointer">
                 {contactLabel[lang]}
